@@ -215,6 +215,22 @@ function classify(lines, context) {
 
 // ---------------------------------------------------------------- collective agreements
 
+/** monthly child allowance of employees for 1 to 8 children */
+async function importChildAllowance(table, group, groups) {
+  const step = sortSteps(Object.keys(groups[group]))[0];
+  const amounts = [];
+  for (let children = 1; children <= 8; children++) {
+    const { month } = await calculation(table.path, table.id, group, step, { f: `K${children}` });
+    const line = month.find((l) => /^Kinderzulage/.test(l.label));
+    if (!line) {
+      warnings.push(`no child allowance for ${table.id} with ${children} children`);
+      return null;
+    }
+    amounts.push(line.value);
+  }
+  return amounts;
+}
+
 async function importTariffTable(contract, table) {
   const matrix = await fetchText(`${BASE}/c/t/rechner/${table.path}?id=${table.id}&matrix=1`);
   const groups = parseMatrix(matrix);
@@ -246,11 +262,15 @@ async function importTariffTable(contract, table) {
     for (const step of steps) specialPaymentPercentByStep[group][step] = await percentOfStep(group, step);
   });
 
+  // only Hesse pays an allowance per child to employees (TV-H § 23a)
+  const childAllowance = table.id.startsWith('tv-h') ? await importChildAllowance(table, Object.keys(groups)[0], groups) : null;
+
   return {
     validFrom: table.validFrom,
     validTo: table.validTo,
     source: `${BASE}/c/t/rechner/${table.path}?id=${table.id}&matrix=1`,
     groups,
+    ...(childAllowance ? { childAllowance } : {}),
     specialPaymentPercent: Object.fromEntries(Object.keys(groups).filter((g) => g in specialPaymentPercent).map((g) => [g, specialPaymentPercent[g]])),
     ...(Object.keys(specialPaymentPercentByStep).length ? { specialPaymentPercentByStep } : {}),
   };

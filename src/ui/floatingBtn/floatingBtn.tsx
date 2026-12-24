@@ -57,7 +57,7 @@ const FloatingBtn: React.FC<FloatingBtnProps> = ({ alignment, icon, onClick, ari
         style={{
           height: "4rem",
           width: "4rem",
-          borderColor: "#0a58ca",
+          borderColor: "#163a5c",
           borderRadius: '50%',
         }}
         className="backgroundColorHighlight shadow"

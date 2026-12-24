@@ -5,6 +5,8 @@ export interface TariffTable {
   validTo: string;
   source: string;
   groups: PayGroups;
+  /** monthly child allowance for 1, 2, ... children (TV-H) */
+  childAllowance?: number[];
   /** yearly special payment (Jahressonderzahlung) in percent of a month's pay */
   specialPaymentPercent: Record<string, number>;
   /** overrides the group value where the special payment depends on the step (E 13Ü) */

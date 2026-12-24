@@ -15,6 +15,10 @@ export interface JobSelection {
   /** null = full time */
   workingHours: number | null;
   isMarried: boolean;
+  /** the married part of the family allowance is shared then (§ 40 Abs. 4 BBesG) */
+  spouseInPublicService: boolean;
+  /** family allowance for children goes to the parent who receives the child benefit */
+  receivesChildBenefit: boolean;
   rentLevel: string;
   selectedAllowances: string[];
 }

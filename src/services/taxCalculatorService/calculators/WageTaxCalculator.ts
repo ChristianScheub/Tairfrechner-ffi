@@ -8,15 +8,15 @@ import { Bundesland } from '../../isWestGermany/Bundesland';
 const CENTS = 100;
 const MONTHS = 12;
 
-/** child allowances as usually printed on the pay slip */
+/** child allowances as usually printed on the pay slip (class III and IV count 1.0 per child) */
 export const defaultChildAllowances = (taxClass: number, children: number): number => {
-  if (taxClass === 3) return children;
+  if (taxClass === 3 || taxClass === 4) return children;
   if (taxClass >= 5) return 0;
   return children / 2;
 };
 
 /** yearly allowance on the tax card from expenses above the employee lump sum */
-export const calculateExpenseAllowance = (routeToWork: number, writeOff: number, state: Bundesland): number => {
+const calculateExpenseAllowance = (routeToWork: number, writeOff: number, state: Bundesland): number => {
   const commuting = routeToWork * commuterRatePerKm * Math.floor(getWorkDaysPerYear(state));
   return Math.max(0, commuting + writeOff - allowances.employee);
 };

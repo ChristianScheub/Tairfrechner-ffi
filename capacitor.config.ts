@@ -1,7 +1,7 @@
 import type { CapacitorConfig } from '@capacitor/cli';
 
 const config: CapacitorConfig = {
-  appId: 'de.scheub.oed_tarifrechner',
+  appId: 'de.scheub.oedrechner',
   appName: 'Tarifrechner Öffentlicher Dienst',
   webDir: 'dist'
 };

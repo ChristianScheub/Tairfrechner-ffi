@@ -1,0 +1,9 @@
+{
+  "short_name": "ÖD Rechner",
+  "name": "Tarifrechner Öffentlicher Dienst",
+  "icons": [{ "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml" }],
+  "start_url": ".",
+  "display": "standalone",
+  "theme_color": "#1f4e79",
+  "background_color": "#ffffff"
+}

@@ -19,6 +19,18 @@ const findSet = (table: SalaryScaleTable, group: string, step: string) => {
   return sets[setByStep?.[key]?.[step] ?? setByGroup[key]];
 };
 
+const HALF = 2;
+
+/** further children add as much as the last listed one */
+const amountFor = (amounts: number[], index: number): number => {
+  const last = amounts.length - 1;
+  return index <= last ? amounts[index] : amounts[last] + (index - last) * (amounts[last] - amounts[last - 1]);
+};
+
+/** child allowance of employees, 0 without children */
+export const getChildAllowance = (amounts: number[] | undefined, children: number): number =>
+  amounts && children > 0 ? amountFor(amounts, children - 1) : 0;
+
 export const getFamilyAllowance = (
   table: SalaryScaleTable,
   group: string,
@@ -26,6 +38,7 @@ export const getFamilyAllowance = (
   rentLevel: string,
   isMarried: boolean,
   children: number,
+  spouseInPublicService = false,
 ): number => {
   let set = findSet(table, group, step);
   if (!set) return 0;
@@ -33,9 +46,8 @@ export const getFamilyAllowance = (
     const byLevel = set as Record<string, FamilyAllowanceSet>;
     set = byLevel[rentLevel] ?? byLevel[defaultRentLevel];
   }
-  const amounts = (set as FamilyAllowanceSet)[isMarried ? 'married' : 'single'];
-  const last = amounts.length - 1;
-  if (children <= last) return amounts[children];
-  // every further child adds as much as the last listed one
-  return amounts[last] + (children - last) * (amounts[last] - amounts[last - 1]);
+  const { married, single } = set as FamilyAllowanceSet;
+  const amount = amountFor(isMarried ? married : single, children);
+  // both spouses in public service: everybody gets half of the married part
+  return isMarried && spouseInPublicService ? amount - (married[0] - single[0]) / HALF : amount;
 };

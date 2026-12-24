@@ -1,7 +1,7 @@
 import { roundCents } from '../helper/roundNumber';
 import { AdditionalPayments, JobSelection, SalaryResult } from './IPublicServiceCalculatorService';
 import { getContract, getEmployer } from './getters';
-import { getFamilyAllowance } from './familyAllowance';
+import { getChildAllowance, getFamilyAllowance } from './familyAllowance';
 import { getFullTimeHours } from './selection';
 import { firstNewContributionYear, performancePayContracts, specialPaymentMonth } from './publicServiceConfig';
 import { ContributionYear } from '../socialSecurityCalculator/socialSecurityConfig';
@@ -46,7 +46,11 @@ const sumUp = (result: SalaryResult, payments: AdditionalPayments): SalaryResult
   return result;
 };
 
-const calculateTariffSalary = (selection: JobSelection, payments: AdditionalPayments): SalaryResult => {
+const calculateTariffSalary = (
+  selection: JobSelection,
+  payments: AdditionalPayments,
+  children: number,
+): SalaryResult => {
   const result = emptyResult(selection);
   const table = getContract(selection.selectedContract)?.tables[selection.selectedYear];
   const full = table?.groups[selection.selectedSalaryGroup]?.[selection.selectedStep];
@@ -58,6 +62,9 @@ const calculateTariffSalary = (selection: JobSelection, payments: AdditionalPaym
   if (performancePayContracts.includes(selection.selectedContract)) {
     result.performancePay = percentOf(result.baseSalary, payments.performancePayPercent ?? 0);
   }
+  result.familyAllowance = roundCents(
+    (getChildAllowance(table.childAllowance, children) * result.weeklyHours) / result.fullTimeHours,
+  );
   const group = selection.selectedSalaryGroup;
   const percent = payments.specialPaymentPercent ??
     table.specialPaymentPercentByStep?.[group]?.[selection.selectedStep] ??
@@ -84,7 +91,10 @@ const calculateCivilServantSalary = (
 
   result.baseSalary = partTime(full);
   result.familyAllowance = partTime(
-    getFamilyAllowance(table, group, selection.selectedStep, selection.rentLevel, selection.isMarried, children),
+    getFamilyAllowance(
+      table, group, selection.selectedStep, selection.rentLevel, selection.isMarried, children,
+      selection.spouseInPublicService,
+    ),
   );
   result.generalAllowance = partTime(table.allowances.standard[group] ?? 0);
   result.optionalAllowances = partTime(
@@ -117,7 +127,9 @@ export const calculateSalary = (
   selection: JobSelection,
   payments: AdditionalPayments,
   children: number,
-): SalaryResult =>
-  selection.employmentType === 'tarif'
-    ? calculateTariffSalary(selection, payments)
-    : calculateCivilServantSalary(selection, payments, children);
+): SalaryResult => {
+  const allowanceChildren = selection.receivesChildBenefit ? children : 0;
+  return selection.employmentType === 'tarif'
+    ? calculateTariffSalary(selection, payments, allowanceChildren)
+    : calculateCivilServantSalary(selection, payments, allowanceChildren);
+};

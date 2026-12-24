@@ -23,7 +23,7 @@ const MaterialInput: React.FC<MaterialInputProps> = ({
       <br />
     <TextField
       type={type}
-      value={value || ''}
+      value={value ?? ''}
       onChange={onChange}
       placeholder={placeholder}
       label={label}

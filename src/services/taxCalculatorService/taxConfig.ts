@@ -67,6 +67,9 @@ export const taxClassOptions = [
   { value: "6", labelKey: "taxClass_6" },
 ];
 
+/** child benefit (Kindergeld) per child and month, 2026 */
+export const childBenefitPerMonth = 259;
+
 /** Entfernungspauschale per kilometre of the one way distance, from 2026 for every kilometre */
 export const commuterRatePerKm = 0.38;
 

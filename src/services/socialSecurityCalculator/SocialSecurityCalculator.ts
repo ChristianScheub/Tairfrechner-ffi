@@ -6,7 +6,7 @@ import { socialSecurityRates as rates, socialSecurityYears } from './socialSecur
 const share = (amount: number, percent: number): number => roundCents((amount * percent) / 100);
 
 /** Care insurance rate of the employee in percent */
-export const getCareRate = (input: SocialSecurityInput): number => {
+const getCareRate = (input: SocialSecurityInput): number => {
   const config = socialSecurityYears[input.year];
   const half = rates.careInsuranceGeneral / 2;
   // civil servants with Beihilfe pay half of the general rate, all others employee share

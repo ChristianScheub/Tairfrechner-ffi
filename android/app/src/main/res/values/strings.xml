@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Tarifrechner Öffentlicher Dienst</string>
+    <string name="title_activity_main">Tarifrechner Öffentlicher Dienst</string>
+    <string name="package_name">de.scheub.oedrechner</string>
+    <string name="custom_url_scheme">de.scheub.oedrechner</string>
+</resources>

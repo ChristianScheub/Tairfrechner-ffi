@@ -17,7 +17,7 @@ const base: NetIncomeInput = {
     selectedSalaryGroup: 'E 11',
     selectedStep: '4',
     workingHours: null,
-    isMarried: false,
+    spouseInPublicService: false, receivesChildBenefit: true, isMarried: false,
     rentLevel: 'III',
     selectedAllowances: [],
   },
@@ -63,7 +63,7 @@ describe('net income of a state employee (TV-L E 11, step 4)', () => {
 describe('net income of a civil servant (BW A 10, married, two children)', () => {
   const result = calculateNetIncome({
     ...base,
-    job: { ...base.job, employmentType: 'beamte', selectedSalaryGroup: 'A 10', selectedStep: '5', isMarried: true },
+    job: { ...base.job, employmentType: 'beamte', selectedSalaryGroup: 'A 10', selectedStep: '5', spouseInPublicService: false, receivesChildBenefit: true, isMarried: true },
     details: { ...base.details, taxClass: 3, children: 2, childAllowances: 2, healthInsuranceType: 'pkv', privatePremium: 300 },
   });
 
@@ -75,5 +75,49 @@ describe('net income of a civil servant (BW A 10, married, two children)', () =>
     expect(result.month.socialSecurity.unemploymentInsurance).toBe(0);
     expect(result.month.socialSecurity.privateInsurance).toBe(300);
     expect(result.month.pensionContribution).toBe(0);
+  });
+});
+
+describe('children and marital status', () => {
+  const hesse: NetIncomeInput = {
+    ...base,
+    job: {
+      ...base.job, selectedContract: 'tv-h', selectedRegion: Bundesland.HESSE,
+      selectedSalaryGroup: 'E 5', selectedStep: '3',
+    },
+    details: { ...base.details, taxClass: 1, children: 2, childAllowances: 1, isInChurch: false },
+  };
+
+  it('adds the child allowance of TV-H', () => {
+    const result = calculateNetIncome(hesse);
+    expect(result.salary.familyAllowance).toBe(200);
+    expect(result.month.gross).toBeCloseTo(3688.12, 2);
+    expect(result.month.contributoryPay).toBeCloseTo(3822.84, 2);
+  });
+
+  it('gives no child allowance to the parent without child benefit', () => {
+    const result = calculateNetIncome({ ...hesse, job: { ...hesse.job, receivesChildBenefit: false } });
+    expect(result.salary.familyAllowance).toBe(0);
+  });
+
+  const civilServant: NetIncomeInput = {
+    ...base,
+    job: { ...base.job, employmentType: 'beamte', selectedSalaryGroup: 'A 10', selectedStep: '5', isMarried: true },
+    details: { ...base.details, taxClass: 4, children: 2, healthInsuranceType: 'pkv', privatePremium: 300 },
+  };
+
+  it('shares the married part if the spouse is in public service too', () => {
+    const alone = calculateNetIncome(civilServant).salary.familyAllowance;
+    const both = calculateNetIncome({
+      ...civilServant, job: { ...civilServant.job, spouseInPublicService: true },
+    }).salary.familyAllowance;
+    const married = calculateNetIncome({
+      ...civilServant, details: { ...civilServant.details, children: 0 },
+    }).salary.familyAllowance;
+    const single = calculateNetIncome({
+      ...civilServant, job: { ...civilServant.job, isMarried: false },
+      details: { ...civilServant.details, children: 0 },
+    }).salary.familyAllowance;
+    expect(alone - both).toBeCloseTo((married - single) / 2, 2);
   });
 });
