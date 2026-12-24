@@ -4,12 +4,15 @@ import { defaultRentLevel } from './publicServiceConfig';
 const groupNumber = (group: string): number => Number(/\d+/.exec(group)?.[0] ?? 0);
 
 /**
- * The tables list the family allowance per A group. Trainees use the set of the group they
- * are trained for, all other salary orders the set of the highest A group.
+ * The tables list the family allowance per A group and for those other groups which differ.
+ * Remaining trainees use the set of the group they are trained for, all other salary orders
+ * the set of the highest A group.
  */
 const findSet = (table: SalaryScaleTable, group: string, step: string) => {
   const { setByGroup, setByStep, sets } = table.familyAllowance;
-  const aGroups = Object.keys(setByGroup).sort((a, b) => groupNumber(a) - groupNumber(b));
+  const aGroups = Object.keys(setByGroup)
+    .filter((name) => name.startsWith('A '))
+    .sort((a, b) => groupNumber(a) - groupNumber(b));
   let key = group;
   if (!(key in setByGroup)) {
     const career = `A ${groupNumber(group)}`;

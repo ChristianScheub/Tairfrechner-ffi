@@ -106,9 +106,11 @@ const calculateCivilServantSalary = (
   const special = table.specialPayment;
   const salaryAndGeneral = result.baseSalary + result.generalAllowance;
   const allPay = salaryAndGeneral + result.familyAllowance + result.optionalAllowances;
-  result.supplement = percentOf(allPay, table.supplementPercent ?? 0);
+  result.supplement = table.supplementExcluded?.includes(group) ? 0 : percentOf(allPay, table.supplementPercent ?? 0);
   result.deduction = -percentOf(allPay, table.deductionPercent ?? 0);
-  result.monthlySpecialPayment = percentOf(salaryAndGeneral, special.monthlyPercent ?? 0);
+  result.monthlySpecialPayment = special.monthlyExcluded?.includes(group)
+    ? 0
+    : percentOf(salaryAndGeneral, special.monthlyPercent ?? 0);
 
   const percentBase = special.includesAllowance ? salaryAndGeneral : result.baseSalary;
   const percent = payments.specialPaymentPercent ?? special.annualPercent?.[group] ?? 0;
@@ -117,7 +119,7 @@ const calculateCivilServantSalary = (
     partTime((special.annualFlat?.[group] ?? 0) + (special.annualExtra?.[group] ?? 0)) +
     // only the parts of the family allowance which are paid for children count
     percentOf(children > 0 ? result.familyAllowance : 0, special.familyPercent ?? 0) +
-    partTime((special.perChild ?? 0) * children),
+    partTime((special.perChildByGroup?.[group] ?? special.perChild ?? 0) * children),
   );
   result.holidayPay = partTime(special.holiday?.[group] ?? 0);
   return sumUp(result, payments);

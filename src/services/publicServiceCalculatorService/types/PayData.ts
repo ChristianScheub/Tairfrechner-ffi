@@ -49,9 +49,13 @@ export interface SpecialPayment {
   holiday?: Record<string, number>;
   /** share of the monthly pay which is paid every month */
   monthlyPercent?: number;
+  /** groups without the monthly part, e.g. trainees */
+  monthlyExcluded?: string[];
   /** share of the monthly family allowance */
   familyPercent?: number;
   perChild?: number;
+  /** groups with another amount per child */
+  perChildByGroup?: Record<string, number>;
   /** the percentage applies to base salary plus general allowance */
   includesAllowance?: boolean;
 }
@@ -69,6 +73,7 @@ export interface SalaryScaleTable {
   };
   specialPayment: SpecialPayment;
   supplementPercent?: number;
+  supplementExcluded?: string[];
   deductionPercent?: number;
 }
 
