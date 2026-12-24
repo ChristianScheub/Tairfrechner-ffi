@@ -1,0 +1,306 @@
+[
+ {
+  "id": "VBL",
+  "name": "Versorgungsanstalt des Bundes und der Länder",
+  "method": "levy",
+  "employer": 5.49,
+  "employee": 1.81,
+  "surcharge": 0
+ },
+ {
+  "id": "VBL-Ost",
+  "name": "Versorgungsanstalt des Bundes und der Länder",
+  "method": "funded",
+  "employer": 2,
+  "employee": 4.25,
+  "surcharge": 1.06
+ },
+ {
+  "id": "KVBW",
+  "name": "Kommunaler Versorgungsverband Baden-Württemberg",
+  "method": "mixed",
+  "employer": 5.75,
+  "employee": 0.55,
+  "surcharge": 0.65
+ },
+ {
+  "id": "KVBW-II",
+  "name": "Kommunaler Versorgungsverband Baden-Württemberg",
+  "method": "funded",
+  "employer": 8.1,
+  "employee": 0.4,
+  "surcharge": 0
+ },
+ {
+  "id": "BVK",
+  "name": "Bayerische Versorgungskammer",
+  "method": "mixed",
+  "employer": 3.75,
+  "employee": 0,
+  "surcharge": 3.76
+ },
+ {
+  "id": "BVK-II",
+  "name": "Bayerische Versorgungskammer",
+  "method": "funded",
+  "employer": 4.56,
+  "employee": 0,
+  "surcharge": 0
+ },
+ {
+  "id": "RZVK",
+  "name": "Rheinische Zusatzversorgungskasse Köln",
+  "method": "mixed",
+  "employer": 4.25,
+  "employee": 0,
+  "surcharge": 0
+ },
+ {
+  "id": "RZVK-II",
+  "name": "Rheinische Zusatzversorgungskasse Köln",
+  "method": "funded",
+  "employer": 5.6,
+  "employee": 0,
+  "surcharge": 0
+ },
+ {
+  "id": "KVW",
+  "name": "Kommunale Versorgungskassen Westfalen-Lippe",
+  "method": "mixed",
+  "employer": 4.5,
+  "employee": 0,
+  "surcharge": 0
+ },
+ {
+  "id": "KVW-II",
+  "name": "Kommunale Versorgungskassen Westfalen-Lippe",
+  "method": "funded",
+  "employer": 4,
+  "employee": 0.4,
+  "surcharge": 2.5
+ },
+ {
+  "id": "ZVK-DA",
+  "name": "Zusatzversorgungskasse der Gemeinden und Gemeindeverbände in Darmstadt",
+  "method": "mixed",
+  "employer": 5.7,
+  "employee": 0.5,
+  "surcharge": 0
+ },
+ {
+  "id": "ZVK-DA-II",
+  "name": "Zusatzversorgungskasse der Gemeinden und Gemeindeverbände in Darmstadt",
+  "method": "funded",
+  "employer": 6.11,
+  "employee": 0.4,
+  "surcharge": 0.49
+ },
+ {
+  "id": "ZVK-KS",
+  "name": "Kommunale Versorgungskassen Kurhessen-Waldeck",
+  "method": "mixed",
+  "employer": 5.85,
+  "employee": 0.65,
+  "surcharge": 0
+ },
+ {
+  "id": "ZVK-KS-II",
+  "name": "Kommunale Versorgungskassen Kurhessen-Waldeck",
+  "method": "funded",
+  "employer": 5.44,
+  "employee": 0.4,
+  "surcharge": 0.76
+ },
+ {
+  "id": "ZVK-WI",
+  "name": "Zusatzversorgungskasse für die Gemeinden und Gemeindeverbände in Wiesbaden",
+  "method": "mixed",
+  "employer": 6.1,
+  "employee": 0.9,
+  "surcharge": 0
+ },
+ {
+  "id": "ZVK-WI-II",
+  "name": "Zusatzversorgungskasse für die Gemeinden und Gemeindeverbände in Wiesbaden",
+  "method": "funded",
+  "employer": 7.5,
+  "employee": 0.4,
+  "surcharge": 0
+ },
+ {
+  "id": "HmbZVK",
+  "name": "Zusatzversorgung der Freien und Hansestadt Hamburg",
+  "method": "employee-only",
+  "employer": 0,
+  "employee": 1.65,
+  "surcharge": 0
+ },
+ {
+  "id": "RZVKS-TdL",
+  "name": "Ruhegehalts- und Zusatzversorgungskasse des Saarlandes",
+  "method": "mixed",
+  "employer": 6.09,
+  "employee": 1.81,
+  "surcharge": 0
+ },
+ {
+  "id": "RZVKS-VKA",
+  "name": "Ruhegehalts- und Zusatzversorgungskasse des Saarlandes",
+  "method": "mixed",
+  "employer": 6.75,
+  "employee": 1.15,
+  "surcharge": 0
+ },
+ {
+  "id": "RZVKS-II",
+  "name": "Ruhegehalts- und Zusatzversorgungskasse des Saarlandes",
+  "method": "funded",
+  "employer": 6.9,
+  "employee": 0,
+  "surcharge": 0
+ },
+ {
+  "id": "KVBbg",
+  "name": "Kommunaler Versorgungsverband Brandenburg",
+  "method": "funded",
+  "employer": 2.4,
+  "employee": 2.4,
+  "surcharge": 1.1
+ },
+ {
+  "id": "ZMV",
+  "name": "Kommunale Zusatzversorgungskasse Mecklenburg-Vorpommern",
+  "method": "funded",
+  "employer": 2.4,
+  "employee": 2.4,
+  "surcharge": 1.3
+ },
+ {
+  "id": "ZVK-SN",
+  "name": "Zusatzversorgungskasse des kommunalen Versorgungsverbands Sachsen",
+  "method": "funded",
+  "employer": 2.46,
+  "employee": 2.4,
+  "surcharge": 1.6
+ },
+ {
+  "id": "ZVK-SN-AOK",
+  "name": "Zusatzversorgungskasse des kommunalen Versorgungsverbands Sachsen",
+  "method": "funded",
+  "employer": 3.04,
+  "employee": 1.81,
+  "surcharge": 1.15
+ },
+ {
+  "id": "KVSA",
+  "name": "Zusatzversorgungskasse Sachsen-Anhalt",
+  "method": "funded",
+  "employer": 2.4,
+  "employee": 2.4,
+  "surcharge": 1.5
+ },
+ {
+  "id": "ZVK-TH",
+  "name": "Zusatzversorgungskasse Thüringen",
+  "method": "funded",
+  "employer": 2,
+  "employee": 2.4,
+  "surcharge": 1.7
+ },
+ {
+  "id": "EZKV-DA",
+  "name": "Evangelische Zusatzversorgungskasse",
+  "method": "funded",
+  "employer": 4.65,
+  "employee": 1.85,
+  "surcharge": 0
+ },
+ {
+  "id": "EZKV-KA",
+  "name": "Evangelische Zusatzversorgungskasse",
+  "method": "funded",
+  "employer": 4.95,
+  "employee": 1.85,
+  "surcharge": 0
+ },
+ {
+  "id": "KZVK",
+  "name": "Kirchliche Zusatzversorgungskasse der Diözesen",
+  "method": "funded",
+  "employer": 5.6,
+  "employee": 0.4,
+  "surcharge": 0
+ },
+ {
+  "id": "KZVK-RW",
+  "name": "Kirchliche Zusatzversorgungskasse Rheinland-Westfalen",
+  "method": "funded",
+  "employer": 5.6,
+  "employee": 0.4,
+  "surcharge": 0
+ },
+ {
+  "id": "ZVK-K",
+  "name": "Zusatzversorgungskasse der Stadt Köln",
+  "method": "funded",
+  "employer": 5.5,
+  "employee": 0.3,
+  "surcharge": 3.1
+ },
+ {
+  "id": "ZVK-EM",
+  "name": "Zusatzversorgungskasse der Stadt Emden",
+  "method": "levy",
+  "employer": 5.07,
+  "employee": 0,
+  "surcharge": 0
+ },
+ {
+  "id": "ZVK-F",
+  "name": "Zusatzversorgungskasse der Stadt Frankfurt",
+  "method": "levy",
+  "employer": 5.6,
+  "employee": 0.4,
+  "surcharge": 0
+ },
+ {
+  "id": "ZVK-H",
+  "name": "Zusatzversorgungskasse der Stadt Hannover",
+  "method": "levy",
+  "employer": 5.07,
+  "employee": 0,
+  "surcharge": 0
+ },
+ {
+  "id": "ZVK-S-NI",
+  "name": "Zusatzversorgungskasse Sparkassenverband Niedersachsen",
+  "method": "funded",
+  "employer": 5.4,
+  "employee": 0.4,
+  "surcharge": 0
+ },
+ {
+  "id": "RZV",
+  "name": "Renten-Zusatzversicherung Knappschaft-Bahn-See",
+  "method": "levy",
+  "employer": 9.24,
+  "employee": 1.41,
+  "surcharge": 0
+ },
+ {
+  "id": "RZV-BEV",
+  "name": "Renten-Zusatzversicherung Knappschaft-Bahn-See",
+  "method": "levy",
+  "employer": 7,
+  "employee": 1.41,
+  "surcharge": 0
+ },
+ {
+  "id": "RZV-II",
+  "name": "Renten-Zusatzversicherung Knappschaft-Bahn-See",
+  "method": "funded",
+  "employer": 3.99,
+  "employee": 2.81,
+  "surcharge": 0
+ }
+]
