@@ -1,0 +1,29 @@
+.form-card-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  text-align: left;
+}
+
+.form-card-switch {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.form-card-hint {
+  margin-top: 4px;
+  font-size: 0.8rem;
+  color: #666666;
+}
+
+.form-card-switch > div {
+  width: 100%;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.form-card-switch .MuiSwitch-root {
+  flex-shrink: 0;
+}

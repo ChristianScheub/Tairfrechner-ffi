@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" role="img" aria-label="Rathaus und Taschenrechner">
+  <ellipse cx="160" cy="292" rx="140" ry="14" fill="#1f4e79" opacity="0.25"/>
+  <g fill="#ffffff">
+    <polygon points="30,108 130,52 230,108"/>
+    <rect x="38" y="108" width="184" height="18"/>
+    <rect x="54" y="134" width="22" height="112"/>
+    <rect x="96" y="134" width="22" height="112"/>
+    <rect x="142" y="134" width="22" height="112"/>
+    <rect x="184" y="134" width="22" height="112"/>
+    <rect x="38" y="252" width="184" height="16"/>
+    <rect x="26" y="272" width="208" height="16"/>
+  </g>
+  <circle cx="130" cy="86" r="11" fill="#1f4e79"/>
+  <g>
+    <rect x="172" y="150" width="118" height="146" rx="14" fill="#1f4e79" stroke="#ffffff" stroke-width="6"/>
+    <rect x="188" y="166" width="86" height="32" rx="5" fill="#dcebff"/>
+    <text x="268" y="190" text-anchor="end" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#1f4e79">€</text>
+    <g fill="#ffffff">
+      <circle cx="198" cy="218" r="9"/><circle cx="231" cy="218" r="9"/><circle cx="264" cy="218" r="9"/>
+      <circle cx="198" cy="246" r="9"/><circle cx="231" cy="246" r="9"/><circle cx="264" cy="246" r="9"/>
+      <circle cx="198" cy="274" r="9"/><circle cx="231" cy="274" r="9"/>
+    </g>
+    <circle cx="264" cy="274" r="9" fill="#f2a600"/>
+  </g>
+</svg>
