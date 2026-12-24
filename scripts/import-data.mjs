@@ -358,6 +358,8 @@ async function importBesoldungTable(employer, table) {
   const percentCandidates = [];
   let supplementPercent = 0;
   let deductionPercent = 0;
+  const withoutMonthlySpecial = []; // e.g. trainees in Saxony
+  const withoutSupplement = [];
   let familySpecialPercent = 0;
   let perChildSpecial = 0;
 
@@ -379,6 +381,8 @@ async function importBesoldungTable(employer, table) {
     if (month.special) monthlySpecialPercent = round2((month.special / month.base) * 100);
     if (month.supplement) supplementPercent = round2((month.supplement / month.base) * 100);
     if (month.deduction) deductionPercent = round2((-month.deduction / month.base) * 100);
+    if (!month.special) withoutMonthlySpecial.push(group);
+    if (!month.supplement) withoutSupplement.push(group);
     if (year.specialExtra) special.annualExtra[group] = year.specialExtra;
     if (year.holiday) special.holiday[group] = year.holiday;
     const amount = (year.special ?? 0) - (month.special ?? 0) * 12;
@@ -401,9 +405,9 @@ async function importBesoldungTable(employer, table) {
     special.annualPercent[c.group] = round2(specialIncludesAllowance && isRound(c.ofBoth) ? c.ofBoth : c.ofBase);
   }
 
-  // Family allowance for the A groups (other groups reuse the closest one)
+  // Family allowance for the A groups (other groups reuse the closest one where it matches)
   const stepFamilies = {}; // group -> step -> level -> {married, single}, only where the step matters
-  const familyOf = async (group, step, level) => {
+  const familyOf = async (group, step, level, recordSpecial = true) => {
     const context = `${table.id} ${group} ${level}`;
     const base = { mst: level };
     let married;
@@ -434,6 +438,7 @@ async function importBesoldungTable(employer, table) {
     // Child related parts of the yearly special payment
     const year = classify(kidsCalculation.year, context);
     const month = classify(kidsCalculation.month, context);
+    if (!recordSpecial) return { married, single, perChild: round2((year.childSpecial ?? 0) / MAX_CHILDREN) };
     if (year.childSpecial) perChildSpecial = round2(year.childSpecial / MAX_CHILDREN);
     if (year.familySpecial && month.family) familySpecialPercent = round2((year.familySpecial / month.family) * 100);
     return { married, single };
@@ -459,6 +464,38 @@ async function importBesoldungTable(employer, table) {
     });
   }
 
+  // Trainees and the B, R, W orders: own sets where the calculator differs from the reused one
+  const groupNumber = (g) => Number(/\d+/.exec(g)[0]);
+  const ranked = [...aGroups].sort((a, b) => groupNumber(a) - groupNumber(b));
+  const reusedFor = (group) => {
+    if (!group.startsWith('AW')) return ranked[ranked.length - 1];
+    const career = `A ${groupNumber(group)}`;
+    return aGroups.includes(career) ? career : ranked[0];
+  };
+  const firstLevel = levels[0] ?? '';
+  const others = Object.keys(groups).filter((g) => !/^A \d+$/.test(g));
+  const perChildByGroup = {}; // groups with another child related special payment
+  await mapPool(others, async (group) => {
+    const reused = familyByGroup[reusedFor(group)];
+    if (!reused) return;
+    const list = steps(group);
+    const probes = [await largestFamily(group, list[0], firstLevel), await largestFamily(group, list[list.length - 1], firstLevel)];
+    if (probes.every((total) => total === reused[firstLevel].married[MAX_CHILDREN])) return;
+    for (const level of levels.length ? levels : ['']) {
+      const ownFamily = async (step) => {
+        const { perChild, ...family } = await familyOf(group, step, level, false);
+        if (perChild !== perChildSpecial) perChildByGroup[group] = perChild;
+        return family;
+      };
+      const first = await ownFamily(list[0]);
+      (familyByGroup[group] ??= {})[level] = first;
+      if (probes[0] === probes[1]) continue;
+      for (const step of list) {
+        ((stepFamilies[group] ??= {})[step] ??= {})[level] = step === list[0] ? first : await ownFamily(step);
+      }
+    }
+  });
+
   // Deduplicate identical family allowance sets
   const sets = [];
   const indexOfSet = (byLevel) => {
@@ -469,7 +506,7 @@ async function importBesoldungTable(employer, table) {
   };
   const setByGroup = {};
   const setByStep = {};
-  for (const group of aGroups) {
+  for (const group of Object.keys(groups)) {
     if (!familyByGroup[group]) continue;
     setByGroup[group] = indexOfSet(familyByGroup[group]);
     if (stepFamilies[group]) {
@@ -490,8 +527,9 @@ async function importBesoldungTable(employer, table) {
       standard: allowanceByGroup,
       optional: optional.filter((z) => !z.standard && z.amount > 0).map(({ id, label, amount }) => ({ id, label, amount })),
     },
-    specialPayment: prune({ ...special, monthlyPercent: monthlySpecialPercent, familyPercent: familySpecialPercent, perChild: perChildSpecial, includesAllowance: specialIncludesAllowance }),
+    specialPayment: prune({ ...special, monthlyExcluded: monthlySpecialPercent ? withoutMonthlySpecial.sort() : [], monthlyPercent: monthlySpecialPercent, familyPercent: familySpecialPercent, perChild: perChildSpecial, perChildByGroup, includesAllowance: specialIncludesAllowance }),
     ...(supplementPercent ? { supplementPercent } : {}),
+    ...(supplementPercent && withoutSupplement.length ? { supplementExcluded: withoutSupplement.sort() } : {}),
     ...(deductionPercent ? { deductionPercent } : {}),
   };
 }
